@@ -1,42 +1,17 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Triamec.Tam.Samples</RootNamespace>
-    <AssemblyName>TamaProject</AssemblyName>
-
-    <!-- The Tama compiler and the TAM workspace expect the assembly directly in bin\$(Configuration). -->
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-
-    <!-- Assembly attributes stay in Properties\AssemblyInfo.cs. -->
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-
-    <!-- The Tama compiler supports the C# 6 feature set only. -->
-    <LangVersion>6</LangVersion>
-
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <DebugType>full</DebugType>
-    <DebugSymbols>true</DebugSymbols>
     <Optimize>true</Optimize>
-    <MSBuildWarningsAsMessages>CA1812</MSBuildWarningsAsMessages>
-  </PropertyGroup>
-
-  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
-    <DocumentationFile>bin\Debug\TamaProject.xml</DocumentationFile>
+    
+    <!-- Set this to false in order to exclude sources and other assets which allow for fast reverse engineering. -->
+    <TamacIncludeIntellectualProperty>false</TamacIncludeIntellectualProperty>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Supplies the net48 reference assemblies so `dotnet build` works without a Visual Studio targeting pack. -->
-    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
-
-    <PackageReference Include="Microsoft.CodeAnalysis.FxCopAnalyzers" Version="3.0.0">
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
-
-    <PackageReference Include="Triamec.Tam.TriaLink" Version="7.24.3" />
-
-    <PackageReference Include="Triamec.Tools.TamaCompiler" Version="5.13.4">
+    <PackageReference Include="Triamec.Tam.TriaLink" Version="8.0.0" />
+    <PackageReference Include="Triamec.Tools.TamaCompiler" Version="6.0.0">
       <IncludeAssets>all</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>

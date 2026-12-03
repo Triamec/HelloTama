@@ -1,16 +1,22 @@
-﻿using Triamec.Tama.Rlid19;       // used for register access
-using Triamec.Tama.Vmid5;        // used for interpretation of Tama attributes
+﻿using Triamec.Tam.Runtime.Layout20; // used for register access
+using Triamec.Tam.Runtime.V6;       // used for interpretation of Tama attributes
 
-[Tama]                           // attribute to indicate the starting point for the Tama compiler
-static class HelloTama           // name of the tama program
+[Tama]                              // attribute to indicate the starting point for the Tama compiler
+partial class HelloTama             // name of the tama program
 {
-    /*****************************************************************
-    * isochronous main task
-    *****************************************************************/
-    // attribute to indicate the entry point
-    [TamaTask(Task.IsochronousMain)]
-    // main function, (name is not relevant)
+    /// <summary>
+    /// Example flag contributing to the global state of the program.
+    /// </summary>
+    public static bool Flag { private get; set; }
+
+    /// <summary>
+    /// The sole entry point of this program.
+    /// </summary>
+    /// <remarks>
+    /// The name is not relevant to the Tama stack.
+    /// </remarks>    
+    [TamaTask]                      // attribute to indicate a task entry point
     static void MainIso() {
-        Register.Application.Variables.Booleans[1] = Register.Application.Variables.Booleans[0];
+        Flag = !Flag;
     }
 }

@@ -6,7 +6,7 @@
     <Optimize>true</Optimize>
     
     <!-- Set this to false in order to exclude sources and other assets which allow for fast reverse engineering. -->
-    <TamacIncludeIntellectualProperty>false</TamacIncludeIntellectualProperty>
+    <TamacIncludeIntellectualProperty>true</TamacIncludeIntellectualProperty>
   </PropertyGroup>
 
   <ItemGroup>

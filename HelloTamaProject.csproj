@@ -5,7 +5,7 @@
     <RootNamespace>Triamec.Tam.Samples</RootNamespace>
     <Optimize>true</Optimize>
     
-    <!-- Set this to false in order to exclude sources and other assets which allow for fast reverse engineering. -->
+    <!-- Set this to true in order to exclude sources and other assets which allow for fast reverse engineering. -->
     <TamacIncludeIntellectualProperty>false</TamacIncludeIntellectualProperty>
   </PropertyGroup>
 

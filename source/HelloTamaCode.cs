@@ -10,19 +10,21 @@ using Triamec.Tam.Runtime.V6;       // used for interpretation of Tama attribute
 [Tama]                              // attribute to indicate the starting point for the Tama compiler
 partial class HelloTama             // name of the tama program
 {
-    /// <summary>
-    /// Example flag contributing to the global state of the program.
-    /// </summary>
-    public static bool Flag { private get; set; }
+    public static int Count { get; private set; }   // Read only variable
+    public static bool ResetCounter;                // Flag to reset the counter
 
-    /// <summary>
-    /// The sole entry point of this program.
-    /// </summary>
-    /// <remarks>
-    /// The name is not relevant to the Tama stack.
-    /// </remarks>    
+
     [TamaTask]                      // attribute to indicate a task entry point
-    static void MainIso() {
-        Flag = !Flag;
+    static void MyMain() 
+    {
+        while (!Program.MyMain.StopRequested) 
+        {
+            Count = Count + 1;
+            if (ResetCounter) {
+                Count = 0;
+                ResetCounter = false;
+            }
+            Thread.Yield();
+        }
     }
 }
